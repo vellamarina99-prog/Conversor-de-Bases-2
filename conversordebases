@@ -1,0 +1,116 @@
+#include <iostream>
+#include <cstring>
+#include <cmath>
+using namespace std;
+
+int main()
+{
+    
+    int base_entrada, base_saida, base, numero_decimal = 0, x, ponteiro, digito;
+    char entrada[10], saida[10], temp[10], caractere;
+    
+    cout << "Escolha a base para entrada: \n1. Decimal\n2. Octal\n3. Hexadecimal\n4. Binário\n5. Ternário\n";
+    cin >> base_entrada;
+    
+    if(base_entrada < 0 || base_entrada > 5){
+        cout << "Entrada inválida";
+        return 0;
+    }
+    
+    cout << "Digite o número de entrada\n";
+    cin >> entrada;
+    
+    cout << "Escolha a base para saída: \n1. Decimal\n2. Octal\n3. Hexadecimal\n4. Binário\n5. Ternário\n";
+    cin >> base_saida;
+
+    if(base_saida < 1 || base_saida > 5){
+        cout << "Saída inválida";
+        return 0;
+    }
+    
+    switch (base_entrada){
+        case 1:
+            base = 10;
+            break;
+        case 2:
+            base = 8;
+            break;
+        case 3:
+            base = 16;
+            break;
+        case 4:
+            base = 2;
+            break;
+        case 5:
+            base = 3;
+            break;
+    }
+    
+    ponteiro = strlen(entrada);
+    
+    for(x = 0; x < strlen(entrada); x++){
+        ponteiro--;
+        caractere = entrada[ponteiro];
+        
+        if(caractere >= '0' && caractere <= '9'){ // Se for um algarismo
+            digito = caractere - '0'; // Tira 48 do ascii, transformando o char em seu número correspondente 
+        }
+        else if(caractere >= 'A' && caractere <= 'F'){ //se for um letra maiúscula
+            digito = (caractere - 'A') + 10; // Tira 65 e adiciona 10
+        }
+        else if (caractere >= 'a' && caractere <= 'f'){ // se for uma letra minúscula
+            digito = (caractere - 'a') + 10; // Tira 97 e adiciona 10
+        }
+        
+        numero_decimal += digito * pow(base, x);
+        
+        cout << numero_decimal << endl;
+
+    }
+    
+    switch (base_saida){
+        case 1:
+            base = 10;
+            break;
+        case 2:
+            base = 8;
+            break;
+        case 3:
+            base = 16;
+            break;
+        case 4:
+            base = 2;
+            break;
+        case 5:
+            base = 3;
+            break;
+    }
+    
+    ponteiro = 0;
+    
+    while(numero_decimal > 0){
+        
+        digito = numero_decimal % base;
+        
+        if(digito < 10){
+            temp[ponteiro] = digito + '0'; // Adiciona '0'-'9'
+        }
+        else{
+            temp[ponteiro] = (digito - 10) + 'A' - 1; // Adiciona 'A'-'F'
+        }
+        numero_decimal = numero_decimal / base;
+        
+        ponteiro++;
+    }
+    
+    temp[ponteiro--] = '\0'; // Coloca um finalizador de string na array
+    
+    for(x = 0; x <= ponteiro; x++){ // Inverte a string
+        saida[x] = temp[ponteiro - x];
+    }
+    
+    saida[x] = '\0'; // Coloca um finalizador de string na array
+    
+    cout << "O numero informado em base " << base << " é " << saida << endl;
+    return 0;
+}
