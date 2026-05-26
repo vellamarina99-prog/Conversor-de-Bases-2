@@ -9,14 +9,15 @@ int main()
     int base_entrada, base_saida, base, numero_decimal = 0, x, ponteiro, digito;
     char entrada[10], saida[10], temp[10], caractere;
     
-    cout << "Escolha a base para entrada: \n1. Decimal\n2. Octal\n3. Hexadecimal\n4. Binário\n5. Ternário\n";
+    
+    cout << "Escolha a base para entrada: \n1. Decimal\n2. Octal\n3. Hexadecimal\n4. Binário\n5. Ternário\n 0 para sair\n";
     cin >> base_entrada;
     
     if(base_entrada < 0 || base_entrada > 5){
         cout << "Entrada inválida";
         return 0;
     }
-    
+    while(base_entrada != 0){
     cout << "Digite o número de entrada\n";
     cin >> entrada;
     
@@ -112,5 +113,6 @@ int main()
     saida[x] = '\0'; // Coloca um finalizador de string na array
     
     cout << "O numero informado em base " << base << " é " << saida << endl;
+    }
     return 0;
 }
